@@ -13,15 +13,11 @@ h1, h2, h3, p, ul { margin: 0 }
 h2 { font: 600 34px/1.05 var(--goth) }
 a { color: inherit }
 
-header { position: relative; max-width: 1400px; margin: 0 auto }
-header img { display: block; width: 100%; height: min(62vh, 640px); object-fit: cover; object-position: 40% 62%; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent) }
-.name { position: absolute; inset: auto 0 0; padding: 0 24px; text-align: center; text-shadow: 0 2px 14px #000, 0 0 3px #000 }
-h1 { font: 600 clamp(46px, 9vw, 104px)/.92 var(--goth); color: var(--pale) }
-.name p { margin-top: 8px; font: italic 400 clamp(19px, 2.4vw, 25px)/1.2 var(--fell) }
-
-main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; display: grid; gap: 28px 44px; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'ask ask' 'form aside'; align-items: start }
-.ask { grid-area: ask; max-width: 40em; display: grid; gap: 10px }
-.ask b { color: var(--pale) }
+main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; display: grid; gap: 28px 44px; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'top road' 'form aside'; align-items: start }
+header { grid-area: top; align-self: center; display: grid; gap: 12px } header b { color: var(--pale) }
+h1 { font: 600 62px/.92 var(--goth); color: var(--pale) }
+.tag { font: italic 400 22px/1.2 var(--fell) }
+.road { grid-area: road; display: block; width: 100%; height: auto; border-radius: 4px }
 
 .form { grid-area: form; background: var(--paper); color: var(--ink); border-radius: 4px; padding: 26px 30px 18px; box-shadow: 0 0 0 1px #000, 0 18px 50px rgb(0 0 0 / .6), inset 0 0 60px rgb(107 74 32 / .22) }
 .form iframe { display: block; border: 0; width: 100% }
@@ -40,8 +36,8 @@ aside ul { list-style: none; padding: 0; display: grid; gap: 11px; font-size: 18
 aside li b { color: var(--pale) }
 
 @media (max-width: 860px) {
-  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ask' 'form' 'aside'; padding: 28px 16px 56px }
-  header img { height: auto; aspect-ratio: 7 / 6; object-position: 52% 50% }
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'form' 'aside'; padding: 22px 16px 56px }
+  .road { display: none } h1 { font-size: 46px } .tag { font-size: 20px } header { gap: 9px }
   .form { padding: 20px 16px 14px; margin: 0 -6px }
   .card { max-width: 380px }
 }
