@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0f0b08">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%236e1a14'/><path d='M5 23 4 10l7 6 5-9 5 9 7-6-1 13z' fill='%23e6d9ba'/></svg>">
 <link rel="preload" href="fonts/grenze-gotisch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
@@ -24,6 +24,7 @@
   <img class="road" src="title.webp" width="1200" height="800" alt="Five men seen from behind in the rain, on their way to a castle. A crown hangs from a gallows beside the road.">
 
   <section class="form" aria-label="The form">
+    <div class="help"><button type="button" aria-haspopup="dialog">How the game works</button><p>Lands, heroes and the Crossing.</p></div>
     <iframe data-tally-src="https://tally.so/embed/EqL5V4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1050" title="Your card idea"></iframe>
     <p class="again" hidden><button type="button">Send in another one</button></p>
     <p class="other">Nothing to see here? <a href="https://tally.so/r/EqL5V4">Open the form on its own</a>.</p>
@@ -38,12 +39,112 @@
     </article>
   </aside>
 </main>
+
+<dialog aria-labelledby="how-title">
+  <div class="top">
+    <h2 id="how-title">How the game works</h2>
+    <button type="button" class="close">Close</button>
+    <div class="tabs" role="tablist" aria-labelledby="how-title">
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">The road</button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">The lands</button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">The heroes</button>
+      <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">The cards</button>
+    </div>
+  </div>
+  <div class="pages">
+    <section role="tabpanel" id="p1" aria-labelledby="t1" class="road-page">
+      <div class="intro">
+      <p>The king is dead, and the crown goes to whoever slays the Beast in his palace. Five of his bastards need each other to get there alive, and cheat each other on the way.</p>
+      <p>The road goes through five lands, and every one of them looks like this:</p>
+      <div class="map">
+        <img src="how/road.webp" width="1290" height="825" loading="lazy" alt="A painted map. From a camp on the left, three routes lead to one bridge. Behind the bridge is a gate in a wall.">
+        <b style="left:8.8%;top:35.5%">1</b><b style="left:33%;top:22.5%">2</b><b style="left:33%;top:53%">2</b><b style="left:33%;top:86%">2</b><b style="left:61.6%;top:61%">3</b><b style="left:82.2%;top:49%">4</b>
+      </div>
+      </div>
+        <ol class="steps">
+          <li><h3>The camp</h3><p>You get new cards, heal, and spend your coins.</p></li>
+          <li><h3>Three routes</h3><p>Everybody picks one in secret. The short one is quick and poor. The middle one has a monster and a treasure. The long one has people who want something from you.</p></li>
+          <li><h3>The Crossing</h3><p>The only way on, and something stops all of you at once. You talk about it, and then everybody chooses in secret. You may lie. <i>For example: the rope will hold all of you but one.</i></p></li>
+          <li><h3>The gate</h3><p>The only way out, and a gate beast stands in it. You fight it together, until it picks one of you, and goes for nobody else.</p></li>
+        </ol>
+    </section>
+    <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <ul class="lands">
+        <li><img src="how/lowlands.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>The Drowned Lowlands</h3>
+          <p>Nothing stays buried here. The dead get up again, because they are hungry, or because you owe them money.</p>
+          <p class="way"><b>Routes:</b> the Corpse Road, the Black Bog, the Plague Village. <b>Crossing:</b> an old stone bridge. <b>Gate:</b> the king’s wall.</p>
+        </div></li>
+        <li><img src="how/forest.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>The King’s Forest</h3>
+          <p>Nothing may be killed here. Kill a monster, and you get its treasure, and <b>Blood</b> on your hands. The gate beast goes for whoever has the most.</p>
+          <p class="way"><b>Routes:</b> the King’s Ride, the Thicket, the Lodge. <b>Crossing:</b> a fallen tree over a gorge. <b>Gate:</b> a hole in a wall of thorns.</p>
+        </div></li>
+        <li><img src="how/valley.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>The Sinners’ Valley</h3>
+          <p>Selfish choices give you <b>Sins</b>. They help you in a fight, until they catch up with you.</p>
+          <p class="way"><b>Routes:</b> the Nine Circles, the Church of Excuses, the King’s Nunnery. <b>Crossing:</b> a bridge over Hell. <b>Gate:</b> the catacombs.</p>
+        </div></li>
+        <li><img src="how/bottom.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>The King’s Bottom</h3>
+          <p>Taverns, brothels and gambling. Every <b>mug</b> takes away some of the pain, and makes more of your cards go wrong.</p>
+          <p class="way"><b>Routes:</b> Losers’ Lane, the Red Lanterns, Tavern Row. <b>Crossing:</b> a gambling house on a bridge. <b>Gate:</b> the way into a labyrinth.</p>
+        </div></li>
+        <li><img src="how/hill.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>Cousins’ Hill</h3>
+          <p>The king’s family only marries itself. To get in, you all say that you are a cousin with a fine <b>title</b>. It can be a lie.</p>
+          <p class="way"><b>Routes:</b> the Back Passage, the Pleasure Gardens, the Long Gallery. <b>Crossing:</b> a bridge with a cloakroom. <b>Gate:</b> the family’s own wall.</p>
+        </div></li>
+        <li><img src="how/palace.webp" width="480" height="300" alt="" loading="lazy"><div>
+          <h3>The Palace</h3>
+          <p>No routes, and no Crossing. You slay the Beast together, and then you share the crown, or fight for it.</p>
+        </div></li>
+      </ul>
+    </section>
+    <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <p class="lead">Each of them has inherited one of the king’s sins.</p>
+      <ul class="heroes">
+        <li><img src="how/manwhore.webp" alt="" loading="lazy"><div><h3>The Manwhore</h3><p>Somebody is always in love with him. They fight better together, until he breaks their heart and takes their coins.</p><p class="way">Lust. At home in the King’s Bottom.</p></div></li>
+        <li><img src="how/flatulent.webp" alt="" loading="lazy"><div><h3>The Flatulent</h3><p>Once in every land he lets all of it go in one attack. It hurts whoever stands near him as well.</p><p class="way">Gluttony. At home in the Drowned Lowlands.</p></div></li>
+        <li><img src="how/arselicker.webp" alt="" loading="lazy"><div><h3>The Arselicker</h3><p>He picks one of the others to admire. When that one is paid, he is paid too.</p><p class="way">Envy. At home on Cousins’ Hill.</p></div></li>
+        <li><img src="how/masturbator.webp" alt="" loading="lazy"><div><h3>The Masturbator</h3><p>He keeps an extra card in his sock, and is at his best when he is alone.</p><p class="way">Sloth. At home in the King’s Forest.</p></div></li>
+        <li><img src="how/heretic.webp" alt="" loading="lazy"><div><h3>The Heretic</h3><p>A priest who sells forgiveness. If you have wronged somebody, he makes it go away, for a price.</p><p class="way">Greed. At home in the Sinners’ Valley.</p></div></li>
+      </ul>
+    </section>
+    <section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <p class="lead">Not sure which one yours is? Leave it blank. The Crossing and the gate beast are under <button type="button" class="to-road">The road</button>.</p>
+      <ul class="cards">
+        <li><h3>Rumour</h3><p>Turned over when you come to a land. It changes something for all of you until you leave. <i>For example: Death is drunk, so nobody can die here. It still hurts.</i></p></li>
+        <li><h3>Route card</h3><p>What you meet on a route: a monster, people, a place, or something you do for real at the table.</p></li>
+        <li><h3>Action card</h3><p>What you do in a fight. A hero’s cards are strong, and can backfire. Gate beasts have their own.</p></li>
+        <li><h3>Gear or treasure</h3><p>Something you carry and use. Best if it does something to the others as well.</p></li>
+        <li><h3>Building</h3><p>It stands at home, and helps you until somebody burns it down.</p></li>
+        <li><h3>Scar</h3><p>What you get for dying. You come back, and the scar stays.</p></li>
+        <li><h3>Curse</h3><p>Something bad that follows one of you, until he is rid of it. <i>For example: you can only tell the truth, until somebody else lies for you.</i></p></li>
+        <li><h3>Law of a land</h3><p>The one rule that only that land has, like Blood, Sins and mugs.</p></li>
+      </ul>
+      <p class="lead">A card can give or cost you health, coins, days or gear. Or somebody gets a <b>Grudge</b> against you, and uses it later.</p>
+    </section>
+  </div>
+</dialog>
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script>
   // The form tells the page when an idea has been sent. Then you can start on the next one.
   const frame = document.querySelector('.form iframe'), again = document.querySelector('.again')
   addEventListener('message', (e) => { if (e.origin === 'https://tally.so' && typeof e.data === 'string' && e.data.includes('Tally.FormSubmitted')) again.hidden = false })
   again.firstElementChild.addEventListener('click', () => { again.hidden = true; frame.src = frame.src; frame.scrollIntoView({ block: 'center' }) })
+
+  // How the game works
+  const how = document.querySelector('dialog'), pages = how.querySelector('.pages'), tabs = [...how.querySelectorAll('[role=tab]')]
+  const show = (tab) => { for (const t of tabs) { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on } pages.scrollTop = 0 }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t))
+    t.addEventListener('keydown', (e) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { const to = tabs[(i + step + tabs.length) % tabs.length]; show(to); to.focus() } })
+  })
+  how.querySelector('.to-road').addEventListener('click', () => { show(tabs[0]); tabs[0].focus() })
+  document.querySelector('.help button').addEventListener('click', () => how.showModal())
+  how.querySelector('.close').addEventListener('click', () => how.close())
+  how.addEventListener('click', (e) => { if (e.target === how) how.close() })
 </script>
 </body>
 </html>
